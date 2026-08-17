@@ -1,0 +1,644 @@
+@import "tailwindcss" source(none);
+@source "../src";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+/*
+ * Astley Home Interiors — luxury furniture design system.
+ * Palette: ivory, warm beige, walnut brown, charcoal, soft black.
+ * Accents: champagne tan for highlights on dark surfaces.
+ */
+
+@theme inline {
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: calc(var(--radius) + 8px);
+  --radius-3xl: calc(var(--radius) + 12px);
+  --radius-4xl: calc(var(--radius) + 16px);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary-glow: var(--primary-glow);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-ring-offset-background: var(--background);
+  --color-cream: var(--cream);
+  --color-sand: var(--sand);
+  --color-clay: var(--clay);
+  --color-ink: var(--ink);
+  --color-ivory: var(--ivory);
+  --color-walnut: var(--walnut);
+  --color-charcoal: var(--charcoal);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+  --font-display: var(--font-montserrat), ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-montserrat), ui-sans-serif, system-ui, sans-serif;
+}
+
+:root {
+  --radius: 0.375rem;
+
+  /* ── Neutrals ────────────────────────────────────────────── */
+  --ivory: oklch(0.985 0.006 88);             /* #FAF8F4 page canvas */
+  --background: var(--ivory);
+  --cream: oklch(0.93 0.018 80);              /* warm beige sections */
+  --sand: oklch(0.88 0.022 78);               /* deeper beige */
+  --charcoal: oklch(0.34 0.012 65);           /* body text */
+  --foreground: var(--charcoal);
+  --ink: oklch(0.23 0.01 60);                 /* soft black — hero, footer */
+
+  --card: oklch(0.99 0.004 88);
+  --card-foreground: var(--foreground);
+  --popover: oklch(0.99 0.004 88);
+  --popover-foreground: var(--foreground);
+
+  /* ── Walnut brown — primary actions & links ─────────────── */
+  --walnut: oklch(0.40 0.058 52);             /* #5D4037 */
+  --primary: var(--walnut);
+  --primary-foreground: var(--ivory);
+  --primary-glow: oklch(0.50 0.072 55);       /* lighter walnut highlight */
+
+  /* ── Champagne tan — accents on dark backgrounds ────────── */
+  --secondary: oklch(0.74 0.052 72);          /* #C9A882 */
+  --secondary-foreground: var(--ink);
+
+  --muted: oklch(0.955 0.012 82);
+  --muted-foreground: oklch(0.48 0.014 65);
+  --accent: oklch(0.92 0.02 80);
+  --accent-foreground: var(--charcoal);
+  --clay: oklch(0.46 0.065 50);               /* deep walnut accent */
+  --destructive: oklch(0.52 0.18 25);
+  --destructive-foreground: var(--ivory);
+  --border: oklch(0.88 0.018 78);
+  --input: oklch(0.88 0.018 78);
+  --ring: var(--walnut);
+
+  --chart-1: oklch(0.46 0.065 52);
+  --chart-2: oklch(0.55 0.04 75);
+  --chart-3: oklch(0.40 0.03 65);
+  --chart-4: oklch(0.74 0.052 72);
+  --chart-5: oklch(0.34 0.012 65);
+  --sidebar: var(--cream);
+  --sidebar-foreground: var(--foreground);
+  --sidebar-primary: var(--primary);
+  --sidebar-primary-foreground: var(--primary-foreground);
+  --sidebar-accent: var(--accent);
+  --sidebar-accent-foreground: var(--accent-foreground);
+  --sidebar-border: var(--border);
+  --sidebar-ring: var(--ring);
+
+  /* Gradients & shadows */
+  --gradient-warm: linear-gradient(135deg, oklch(0.44 0.065 54) 0%, oklch(0.36 0.05 50) 100%);
+  --gradient-sand: linear-gradient(180deg, oklch(0.985 0.006 88) 0%, oklch(0.93 0.018 80) 100%);
+  --shadow-elegant: 0 30px 60px -30px oklch(0.23 0.01 60 / 0.18), 0 18px 36px -18px oklch(0.34 0.012 65 / 0.12);
+  --shadow-soft: 0 10px 30px -12px oklch(0.23 0.01 60 / 0.1);
+  --shadow-walnut: 0 14px 28px -10px oklch(0.40 0.058 52 / 0.45);
+}
+
+.dark {
+  --ivory: oklch(0.94 0.012 82);
+  --background: oklch(0.23 0.01 60);
+  --foreground: oklch(0.94 0.012 82);
+  --cream: oklch(0.28 0.012 62);
+  --sand: oklch(0.32 0.014 64);
+  --charcoal: oklch(0.88 0.012 80);
+  --ink: oklch(0.18 0.008 58);
+  --card: oklch(0.27 0.012 62);
+  --card-foreground: oklch(0.94 0.012 82);
+  --popover: oklch(0.27 0.012 62);
+  --popover-foreground: oklch(0.94 0.012 82);
+  --walnut: oklch(0.52 0.072 55);
+  --primary: var(--walnut);
+  --primary-foreground: oklch(0.98 0.006 88);
+  --primary-glow: oklch(0.62 0.08 58);
+  --secondary: oklch(0.68 0.048 72);
+  --secondary-foreground: oklch(0.18 0.008 58);
+  --muted: oklch(0.30 0.012 62);
+  --muted-foreground: oklch(0.68 0.02 75);
+  --accent: oklch(0.32 0.014 64);
+  --accent-foreground: oklch(0.94 0.012 82);
+  --clay: oklch(0.55 0.07 52);
+  --destructive: oklch(0.60 0.18 25);
+  --destructive-foreground: oklch(0.94 0.012 82);
+  --border: oklch(1 0 0 / 10%);
+  --input: oklch(1 0 0 / 12%);
+  --ring: oklch(0.52 0.072 55);
+  --chart-1: oklch(0.52 0.072 55);
+  --chart-2: oklch(0.68 0.048 72);
+  --chart-3: oklch(0.45 0.03 65);
+  --chart-4: oklch(0.74 0.052 72);
+  --chart-5: oklch(0.88 0.012 80);
+  --sidebar: oklch(0.27 0.012 62);
+  --sidebar-foreground: oklch(0.94 0.012 82);
+  --sidebar-primary: oklch(0.52 0.072 55);
+  --sidebar-primary-foreground: oklch(0.98 0.006 88);
+  --sidebar-accent: oklch(0.32 0.014 64);
+  --sidebar-accent-foreground: oklch(0.94 0.012 82);
+  --sidebar-border: oklch(1 0 0 / 10%);
+  --sidebar-ring: oklch(0.52 0.072 55);
+}
+
+@layer base {
+  * {
+    border-color: var(--color-border);
+  }
+
+  body {
+    background-color: var(--color-background);
+    background-image: var(--gradient-sand);
+    background-attachment: fixed;
+    color: var(--color-foreground);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: var(--font-display);
+    font-weight: 600;
+    letter-spacing: -0.02em;
+  }
+
+  .brand-lockup {
+    line-height: 1;
+  }
+
+  /* Tint white logo to #3C3732 on cream/sticky header */
+  img.logo-sticky-tint {
+    filter: brightness(0) saturate(100%) invert(21%) sepia(9%) saturate(420%) hue-rotate(349deg) brightness(93%) contrast(90%);
+  }
+}
+
+@utility text-balance {
+  text-wrap: balance;
+}
+
+@utility gradient-warm {
+  background-image: var(--gradient-warm);
+}
+
+/* Primary CTA — polished walnut with subtle grain sheen. */
+@utility btn-cta {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  color: var(--color-primary-foreground);
+  background-color: var(--color-primary);
+  background-image:
+    radial-gradient(ellipse at 50% 0%, oklch(1 0 0 / 0.38) 0%, oklch(1 0 0 / 0) 55%),
+    linear-gradient(180deg, oklch(1 0 0 / 0.18) 0%, oklch(0 0 0 / 0) 45%, oklch(0 0 0 / 0.22) 100%),
+    repeating-linear-gradient(
+      92deg,
+      oklch(0.36 0.048 52) 0px,
+      oklch(0.42 0.062 54) 3px,
+      oklch(0.38 0.055 53) 6px,
+      oklch(0.44 0.068 56) 9px,
+      oklch(0.40 0.058 52) 13px
+    ),
+    linear-gradient(135deg, oklch(0.48 0.072 56) 0%, oklch(0.34 0.045 50) 100%);
+  background-blend-mode: screen, overlay, multiply, normal;
+  box-shadow:
+    inset 0 2px 1px oklch(1 0 0 / 0.45),
+    inset 0 -3px 8px oklch(0 0 0 / 0.35),
+    inset 0 0 0 1px oklch(1 0 0 / 0.14),
+    0 6px 14px -6px oklch(0.23 0.01 60 / 0.35);
+  transition:
+    transform 0.7s cubic-bezier(0.2, 0.8, 0.2, 1),
+    box-shadow 0.7s ease,
+    filter 0.7s ease;
+  &::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none;
+    background: linear-gradient(
+      100deg,
+      transparent 0%,
+      oklch(1 0 0 / 0) 35%,
+      oklch(1 0 0 / 0.45) 50%,
+      oklch(1 0 0 / 0) 65%,
+      transparent 100%
+    );
+    transform: translateX(-120%) skewX(-20deg);
+  }
+  & > * {
+    position: relative;
+    z-index: 2;
+  }
+  &:hover {
+    transform: translateY(-2px);
+    filter: brightness(1.06) saturate(1.02);
+    box-shadow:
+      inset 0 2px 1px oklch(1 0 0 / 0.5),
+      inset 0 -3px 10px oklch(0 0 0 / 0.4),
+      inset 0 0 0 1px oklch(1 0 0 / 0.18),
+      var(--shadow-walnut),
+      0 6px 14px -6px oklch(0.23 0.01 60 / 0.3);
+  }
+  &:hover::before {
+    animation: wood-sheen 1.6s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+  }
+}
+
+@utility shadow-elegant {
+  box-shadow: var(--shadow-elegant);
+}
+
+@utility shadow-soft {
+  box-shadow: var(--shadow-soft);
+}
+
+@utility hover-lift {
+  transition: transform 0.4s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.4s ease;
+  &:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-elegant);
+  }
+}
+
+/* ============================================================
+ * Polished-wood shiny buttons.
+ * Layered gradients mimic walnut grain; a diagonal sheen
+ * sweeps across on hover. Applied to the shadcn Button default
+ * variant and to all hand-rolled CTA links that use the
+ * uppercase tracking pattern across the site.
+ * ========================================================== */
+@keyframes wood-sheen {
+  0%   { transform: translateX(-120%) skewX(-20deg); }
+  100% { transform: translateX(220%)  skewX(-20deg); }
+}
+
+@utility btn-wood {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  color: var(--color-primary-foreground);
+  background-image:
+    radial-gradient(ellipse at 50% 0%, oklch(1 0 0 / 0.55) 0%, oklch(1 0 0 / 0) 55%),
+    linear-gradient(180deg, oklch(1 0 0 / 0.28) 0%, oklch(0 0 0 / 0) 50%, oklch(0 0 0 / 0.28) 100%),
+    repeating-linear-gradient(
+      92deg,
+      oklch(0.36 0.048 52) 0px,
+      oklch(0.42 0.062 54) 2px,
+      oklch(0.38 0.055 53) 4px,
+      oklch(0.46 0.068 56) 7px,
+      oklch(0.40 0.058 52) 11px
+    ),
+    linear-gradient(135deg, oklch(0.48 0.072 56) 0%, oklch(0.34 0.045 50) 100%);
+  background-blend-mode: screen, overlay, multiply, normal;
+  box-shadow:
+    inset 0 2px 1px oklch(1 0 0 / 0.55),
+    inset 0 -3px 8px oklch(0 0 0 / 0.4),
+    inset 0 0 0 1px oklch(1 0 0 / 0.18),
+    0 6px 14px -6px oklch(0.23 0.01 60 / 0.4);
+  transition:
+    transform 0.7s cubic-bezier(0.2, 0.8, 0.2, 1),
+    box-shadow 0.7s ease,
+    filter 0.7s ease;
+  &::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none;
+    background: linear-gradient(
+      100deg,
+      transparent 0%,
+      oklch(1 0 0 / 0.0) 35%,
+      oklch(1 0 0 / 0.45) 50%,
+      oklch(1 0 0 / 0.0) 65%,
+      transparent 100%
+    );
+    transform: translateX(-120%) skewX(-20deg);
+  }
+  & > * {
+    position: relative;
+    z-index: 2;
+  }
+  &:hover {
+    transform: translateY(-2px);
+    filter: brightness(1.08) saturate(1.05);
+    box-shadow:
+      inset 0 2px 1px oklch(1 0 0 / 0.6),
+      inset 0 -3px 10px oklch(0 0 0 / 0.45),
+      inset 0 0 0 1px oklch(1 0 0 / 0.22),
+      var(--shadow-walnut),
+      0 6px 14px -6px oklch(0.23 0.01 60 / 0.35);
+  }
+  &:hover::before {
+    animation: wood-sheen 1.6s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+  }
+  &:active {
+    transform: translateY(0);
+    box-shadow:
+      inset 0 2px 5px oklch(0 0 0 / 0.45),
+      0 4px 10px -6px oklch(0.23 0.01 60 / 0.35);
+  }
+}
+
+/* Apply the wood look to all hand-rolled CTA links/buttons that
+ * use the uppercase tracking pattern (the same selector we use
+ * for pill-rounding) AND don't opt out via .no-wood. */
+a[class*="tracking-[0.2em]"]:where([class*="px-"]):not(.no-wood):not(.btn-cta),
+button[class*="tracking-[0.2em]"]:where([class*="px-"]):not(.no-wood):not(.btn-cta) {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  background-image:
+    radial-gradient(ellipse at 50% 0%, oklch(1 0 0 / 0.45) 0%, oklch(1 0 0 / 0) 60%),
+    linear-gradient(180deg, oklch(1 0 0 / 0.22) 0%, oklch(0 0 0 / 0) 50%, oklch(0 0 0 / 0.22) 100%);
+  background-blend-mode: screen, overlay;
+  box-shadow:
+    inset 0 2px 1px oklch(1 0 0 / 0.55),
+    inset 0 -3px 8px oklch(0 0 0 / 0.32),
+    inset 0 0 0 1px oklch(1 0 0 / 0.18),
+    0 6px 14px -6px oklch(0.23 0.01 60 / 0.4);
+  transition:
+    transform 0.7s cubic-bezier(0.2, 0.8, 0.2, 1),
+    box-shadow 0.7s ease,
+    filter 0.7s ease,
+    background-color 0.7s ease,
+    border-color 0.7s ease,
+    color 0.7s ease;
+}
+a[class*="tracking-[0.2em]"]:where([class*="px-"]):not(.no-wood):not(.btn-cta)::before,
+button[class*="tracking-[0.2em]"]:where([class*="px-"]):not(.no-wood):not(.btn-cta)::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background: linear-gradient(
+    100deg,
+    transparent 0%,
+    oklch(1 0 0 / 0) 35%,
+    oklch(1 0 0 / 0.45) 50%,
+    oklch(1 0 0 / 0) 65%,
+    transparent 100%
+  );
+  transform: translateX(-120%) skewX(-20deg);
+}
+a[class*="tracking-[0.2em]"]:where([class*="px-"]):not(.no-wood):not(.btn-cta) > *,
+button[class*="tracking-[0.2em]"]:where([class*="px-"]):not(.no-wood):not(.btn-cta) > * {
+  position: relative;
+  z-index: 2;
+}
+a[class*="tracking-[0.2em]"]:where([class*="px-"]):not(.no-wood):not(.btn-cta):hover,
+button[class*="tracking-[0.2em]"]:where([class*="px-"]):not(.no-wood):not(.btn-cta):hover {
+  transform: translateY(-2px);
+  filter: brightness(1.08) saturate(1.05);
+  box-shadow:
+    inset 0 2px 1px oklch(1 0 0 / 0.6),
+    inset 0 -3px 10px oklch(0 0 0 / 0.38),
+    inset 0 0 0 1px oklch(1 0 0 / 0.22),
+    var(--shadow-walnut),
+    0 6px 14px -6px oklch(0.23 0.01 60 / 0.35);
+}
+a[class*="tracking-[0.2em]"]:where([class*="px-"]):not(.no-wood):not(.btn-cta):hover::before,
+button[class*="tracking-[0.2em]"]:where([class*="px-"]):not(.no-wood):not(.btn-cta):hover::before {
+  animation: wood-sheen 1.6s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+}
+
+/* Convex glass highlight on outlined / "white" CTA buttons.
+ * Targets pill CTAs that use a background/border styling (the
+ * white-bordered variant on dark hero) and forces their border
+ * to the brand primary color. */
+a[class*="tracking-[0.2em]"]:where([class*="border"]):not(.no-wood),
+button[class*="tracking-[0.2em]"]:where([class*="border"]):not(.no-wood) {
+  border-color: var(--color-primary) !important;
+  background-image:
+    radial-gradient(ellipse at 50% 0%, oklch(1 0 0 / 0.35) 0%, oklch(1 0 0 / 0) 60%),
+    linear-gradient(180deg, oklch(1 0 0 / 0.18) 0%, oklch(0 0 0 / 0.12) 100%);
+  box-shadow:
+    inset 0 1px 0 oklch(1 0 0 / 0.45),
+    inset 0 -2px 6px oklch(0 0 0 / 0.18),
+    0 6px 14px -8px oklch(0.23 0.01 60 / 0.35);
+}
+a[class*="tracking-[0.2em]"]:where([class*="border"]):not(.no-wood):hover,
+button[class*="tracking-[0.2em]"]:where([class*="border"]):not(.no-wood):hover {
+  border-color: var(--color-primary-glow) !important;
+  box-shadow:
+    inset 0 1px 0 oklch(1 0 0 / 0.6),
+    inset 0 -2px 8px oklch(0 0 0 / 0.22),
+    var(--shadow-walnut),
+    0 6px 14px -6px oklch(0.23 0.01 60 / 0.35);
+}
+
+@utility story-link {
+  position: relative;
+  display: inline-block;
+  transition: color 0.3s ease;
+  &::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: -2px;
+    width: 100%;
+    height: 1px;
+    background: var(--color-primary);
+    transform: scaleX(0);
+    transform-origin: right;
+    transition: transform 0.4s ease;
+  }
+  &:hover {
+    color: var(--color-primary);
+  }
+  &:hover::after {
+    transform: scaleX(1);
+    transform-origin: left;
+  }
+  &[data-status="active"],
+  &.is-active {
+    color: var(--color-primary);
+  }
+  &[data-status="active"]::after,
+  &.is-active::after {
+    transform: scaleX(1);
+    transform-origin: left;
+  }
+}
+
+@keyframes fade-up {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@keyframes ken-burns {
+  from { transform: scale(1); }
+  to { transform: scale(1.08); }
+}
+@keyframes float-bob {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+
+@utility animate-float-bob {
+  animation: float-bob 4.5s ease-in-out infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  .animate-float-bob {
+    animation: none;
+  }
+}
+
+@keyframes float-sofa {
+  0%, 100% { transform: rotate(-5deg) translateY(10px); }
+  50% { transform: rotate(-5deg) translateY(-16px); }
+}
+
+@keyframes float-straight {
+  0%, 100% { transform: translateY(10px); }
+  50% { transform: translateY(-16px); }
+}
+
+@utility animate-float-sofa {
+  animation: float-sofa 7s ease-in-out infinite;
+}
+@utility animate-float-straight {
+  animation: float-straight 7s ease-in-out infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  .animate-float-sofa {
+    animation: none;
+    transform: rotate(-5deg);
+  }
+  .animate-float-straight {
+    animation: none;
+  }
+}
+
+@keyframes scroll-hint {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(7px); }
+}
+
+@utility animate-scroll-hint {
+  animation: scroll-hint 2.8s ease-in-out infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  .animate-scroll-hint {
+    animation: none;
+  }
+}
+
+@keyframes scroll-hint-up {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-7px); }
+}
+
+@utility animate-scroll-hint-up {
+  animation: scroll-hint-up 2.8s ease-in-out infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  .animate-scroll-hint-up {
+    animation: none;
+  }
+}
+
+@utility animate-fade-up {
+  animation: fade-up 0.8s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+@utility animate-fade-in {
+  animation: fade-in 1s ease both;
+}
+@utility animate-ken-burns {
+  animation: ken-burns 18s ease-out both;
+}
+
+/* ============================================================
+ * Smooth scrolling + branded scrollbar
+ * ========================================================== */
+html {
+  scroll-behavior: smooth;
+  scrollbar-color: var(--color-primary) var(--color-cream);
+  scrollbar-width: thin;
+}
+
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+::-webkit-scrollbar-track {
+  background: var(--color-cream);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--color-primary);
+  border-radius: 9999px;
+  border: 2px solid var(--color-cream);
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-primary-glow);
+}
+::selection {
+  background: var(--color-primary);
+  color: var(--color-primary-foreground);
+}
+
+/* Admin portal — warm studio backdrop */
+.admin-shell [data-admin-main] {
+  background:
+    radial-gradient(ellipse 120% 80% at 100% -20%, oklch(0.55 0.07 55 / 0.08), transparent 50%),
+    radial-gradient(ellipse 80% 60% at 0% 100%, oklch(0.48 0.06 52 / 0.06), transparent 45%),
+    linear-gradient(180deg, oklch(0.98 0.006 88) 0%, oklch(0.96 0.01 85) 100%);
+}
+.dark .admin-shell [data-admin-main] {
+  background:
+    radial-gradient(ellipse 100% 70% at 100% 0%, oklch(0.42 0.06 52 / 0.2), transparent 55%),
+    linear-gradient(180deg, oklch(0.17 0.012 55) 0%, oklch(0.13 0.014 50) 100%);
+}
+
+/* Pill-shaped CTA links / buttons only (not every <button>).
+ * ========================================================== */
+a.btn-cta,
+button.btn-cta,
+a[class*="tracking-[0.2em]"],
+button[class*="tracking-[0.2em]"],
+a[class*="tracking-[0.3em]"]:where([class*="px-"]),
+button[class*="tracking-[0.3em]"]:where([class*="px-"]) {
+  border-radius: 9999px;
+}
